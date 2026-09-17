@@ -1,8 +1,13 @@
 # ODQA(Open-Domain Question Answering Competition)
 
+## 내 역할
+
+- Dense 리트리버 4종(bge-m3, multilingual-e5-large-instruct, gte-multilingual-base, KoSimCSE)과 BM25의 Recall@20을 비교했다. bge-m3 0.8218, BM25(klue/roberta-large 토크나이저) 0.9067 (code/retrieval.py).
+- BM25 토크나이저를 Kiwi 형태소 분석기로 바꾸고 bge-m3와 Min-Max 정규화로 결합한 하이브리드 리트리버를 구현했다. alpha 0.4에서 Recall@20 0.9323 (code/retriever_hybrid.py).
+- Reader 입력을 Top-K 문서 단순 병합에서 문서별 분리 입력으로 바꾸고, doc_stride를 192로 조정했다 (code/train.py).
+- 하이브리드 리트리버와 klue/roberta-large 리더로 제출해 Public EM 54.58, F1 65.51을 얻었다 (최종 EM 56.67, F1 69.04).
 
 ---
-
 
 ## 개요
 
@@ -63,6 +68,4 @@ pro-nlp-mrc-nlp-07/
 
 > 📌 본 프로젝트의 주요 구현 코드와 실험 관련 로직은 아래 경로에 정리되어 있습니다.  
 > https://github.com/boostcampaitech8/pro-nlp-mrc-nlp-07/tree/lhs-06/code
-
-
 
